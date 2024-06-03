@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Support{% endblock %}
+
+{% block body %}
+    <div>
+        <h1>{{ support.nom}}</h1>
+        <p>{{ support.description }}</p>
+        <ul>
+            <li>Age minimum : {{ support.ageMinimum }} ans</li>
+            <li>Nombre de pratiquants à bord : {{ support.nbPratiquants }}</li>
+        </ul>
+        <img src="{{ support.photo }}" alt="{{ support.nom }}" />
+    </div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Séance{% endblock %}
+
+{% block body %}
+    <h1 class="text-3xl font-bold">Séance "{{ seance.groupe.nom }}" du {{ seance.debut|format_datetime(pattern="cccc d LLLL 'à' H'h'mm") }}</h1>
+    <section>
+        <h2 class="">Membres du groupe</h2>
+        <ul>
+            {% for membre in membresGroupe %}
+                <li class="adherent flex gap-4">
+                    <span>{{ membre.adherent.prenom }} {{ membre.adherent.nom|upper }}</span>
+                    {% if membre.participation %}
+                        {% if membre.participation.statut == constant('App\\Domain\\StatutParticipation::present') %}
+                            <span class="statut">✅ présence confirmée</span>
+                            <span class="actions">
+                                <a href="{{ path('seance_infirmer_participation',{seance:seance.id,adherent:membre.adherent.id}) }}">ne viendra pas</a>
+                            </span>
+
+                        {% else %}
+                            <span class="statut">❌ ne viendra pas</span>
+                            <span class="actions">
+                                <a href="{{ path('seance_confirmer_participation',{seance:seance.id,adherent:membre.adherent.id}) }}">finalement viendra</a>
+                            </span>
+                        {% endif %}
+                    {% else %}
+                        <span class="actions">
+                            <a href="{{ path('seance_confirmer_participation',{seance:seance.id,adherent:membre.adherent.id}) }}">confirmer la présence</a>
+                            <a href="{{ path('seance_infirmer_participation',{seance:seance.id,adherent:membre.adherent.id}) }}">ne viendra pas</a>
+                        </span>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

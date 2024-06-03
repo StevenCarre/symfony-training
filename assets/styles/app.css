@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+@layer components {
+    h1 {
+        @apply text-2xl font-bold no-underline my-2;
+    }
+    h2 {
+        @apply text-xl font-bold no-underline my-2;
+    }
+    h3 {
+        @apply text-lg font-bold no-underline my-2;
+    }
+    a {
+        @apply text-gray-700 underline;
+    }
+}

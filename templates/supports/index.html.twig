@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello SupportsController!{% endblock %}
+
+{% block body %}
+
+    <div>
+        <h1>Découvrez nos supports</h1>
+        <ul class="supports">
+            {% for support in supports %}
+                <li><a href="{{ path('support_detail',{slug:support.slug}) }}">{{ support.nom }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}
