@@ -63,10 +63,8 @@ class SeanceTest extends WebTestCase
 
         $this->assertResponseIsSuccessful();
         // Yassine a déjà confirmé sa présence (fixtures)
-           //dd($crawler->filterXPath("//li.adherent[contains(text(),'Yassine')]"));
         $status=$crawler
-            ->filterXPath("//li[contains(text(),'Yassine')]")
-            ->filter("span.statut")
+            ->filterXPath("//li/span[contains(text(),'Yassine')]/following-sibling::span[contains(text(),'présence confirmée')]")
             ->first();
 
         $this->assertSame("✅ présence confirmée",$status->text());
