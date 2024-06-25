@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Planning Symfosail{% endblock %}
+
+{% block body %}
+    <h1 class="text-3xl font-bold mb-4">Groupe "{{ groupe.nom }}"</h1>
+    <ul>
+        {% for seance in seances %}
+            {# https://unicode-org.github.io/icu/userguide/format_parse/datetime/#datetime-format-syntax #}
+            <li class="list-disc list-inside">{{ seance.debut|format_datetime(pattern="cccc d LLLL 'à' H'h'mm") }}
+                <a href="{{ path('seance',{id:seance.id}) }}" class="underline">détail de la séance</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% endblock %}

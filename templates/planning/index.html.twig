@@ -6,7 +6,10 @@
     <h1 class="text-3xl font-bold mb-4">Le planning de l’école</h1>
     {% for groupe in groupes %}
         {% if groupe.seances|length %}
-        <h2 class="text-xl font-bold">{{ groupe.nom }}</h2>
+        <div class="flex items-center gap-4">
+            <h2 class="text-xl font-bold">{{ groupe.nom }}</h2>
+            <a href="{{ path('groupe',{groupe:groupe.id}) }}" class="text-gray-400 ">detail</a>
+        </div>
         <ul>
         {% for seance in groupe.seances %}
             {# https://unicode-org.github.io/icu/userguide/format_parse/datetime/#datetime-format-syntax #}

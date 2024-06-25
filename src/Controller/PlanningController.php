@@ -29,6 +29,8 @@ class PlanningController extends AbstractController
         /** @var User $user */
         $user=$this->getUser();
         $adherent = $user->getAdherent();
+
+        // TODO: améliorer ça avec une requête dans le repository ?
         $groupe= $adherent->getGroupe();
         $seances=$groupe->getSeances();
         $participations=[];

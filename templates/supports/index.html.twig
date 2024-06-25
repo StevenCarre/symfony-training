@@ -6,6 +6,11 @@
 
     <div>
         <h1>Découvrez nos supports</h1>
+        <form class="my-4 flex gap-4">
+            <label><input type="search" name="q" placeholder="mots clés" /></label>
+            <input type="submit" value="Trouver des supports" class="border border-black p-2">
+        </form>
+        {% if supports|length %}
         <ul class="supports grid grid-cols-2 gap-12">
             {% for support in supports %}
                 <li><a href="{{ path('support_detail',{slug:support.slug}) }}">
@@ -14,5 +19,8 @@
                     </a></li>
             {% endfor %}
         </ul>
+        {% else %}
+            Pas de support correspondant à vos critères...
+        {% endif %}
     </div>
 {% endblock %}

@@ -12,6 +12,16 @@ if ($_SERVER['APP_DEBUG']) {
     umask(0000);
 }
 
+passthru(sprintf(
+    'APP_ENV=%s php "%s/../bin/console" doctrine:database:drop --force --quiet',
+    $_ENV['APP_ENV'],
+    __DIR__
+));
+passthru(sprintf(
+    'APP_ENV=%s php "%s/../bin/console" doctrine:database:create --quiet',
+    $_ENV['APP_ENV'],
+    __DIR__
+));
 // passes migrations
 passthru(sprintf(
     'APP_ENV=%s php "%s/../bin/console" doctrine:migration:migrate -n --quiet',

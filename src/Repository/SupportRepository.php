@@ -16,6 +16,15 @@ class SupportRepository extends ServiceEntityRepository
         parent::__construct($registry, Support::class);
     }
 
+    public function rechercherParTerme(string $q)
+    {
+        return $this->createQueryBuilder("s")
+            ->andWhere("s.nom LIKE :q OR s.description LIKE :q")
+            ->setParameter("q","%".$q."%")
+            ->getQuery()->getResult();
+    }
+
+
     //    /**
     //     * @return Support[] Returns an array of Support objects
     //     */

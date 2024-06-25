@@ -4,9 +4,11 @@ namespace App\Controller;
 
 use App\Domain\StatutParticipation;
 use App\Entity\Adherent;
+use App\Entity\Groupe;
 use App\Entity\Participation;
 use App\Entity\Seance;
 use App\Repository\ParticipationRepository;
+use App\Repository\SeanceRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -30,6 +32,15 @@ class SeanceController extends AbstractController
         return $this->render('seance/index.html.twig', [
             'seance' => $seance,
             'membresGroupe'=>$membresGroupe,
+        ]);
+    }
+    #[Route('/groupe/{groupe}', name: 'groupe')]
+    public function seancesGroupe(Groupe $groupe,SeanceRepository $seanceRepository): Response
+    {
+        $seancesGroupe=$seanceRepository->findProchainesPourGroupe($groupe);
+        return $this->render('planning/seances-groupe.html.twig', [
+            'groupe' => $groupe,
+            'seances'=>$seancesGroupe,
         ]);
     }
     #[Route('/symfosail/seance/{seance}/participation/confirmer/{adherent}', name: 'seance_confirmer_participation')]

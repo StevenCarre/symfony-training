@@ -25,15 +25,22 @@ services:
       # Ensure that host.docker.internal is correctly defined on Linux
       - host.docker.internal:host-gateway
     tty: true
-
-###> symfony/mercure-bundle ###
+  search:
+    image: getmeili/meilisearch:v1.8.3
+    environment:
+      - MEILI_ENV=development
+    container_name: sf-search  
+    ports:
+      - "8844:7700"
+  
+  ###> symfony/mercure-bundle ###
 ###< symfony/mercure-bundle ###
 
 ###> doctrine/doctrine-bundle ###
   database:
     container_name: sf-database
     ports:
-      - "3306"
+      - "8845:3306"
     volumes:
       - ./docker/database/init.sql:/docker-entrypoint-initdb.d/init.sql
 ###< doctrine/doctrine-bundle ###
