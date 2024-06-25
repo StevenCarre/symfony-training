@@ -16,4 +16,7 @@
     a {
         @apply text-gray-700 underline;
     }
+    label {
+        @apply text-gray-700 block;
+    }
 }

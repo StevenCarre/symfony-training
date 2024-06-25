@@ -5,13 +5,17 @@
 {% block body %}
 
 <div>
-    <h1>Bienvenue dans votre espace adhérent</h1>
 
     <ul>
+        {% if is_granted("ROLE_ADHERENT") %}
+            <h1>Bonjour {{ app.user.adherent.prenom }} ! Bienvenue dans votre espace adhérent</h1>
+            <li><a href="{{ path('mon_planning') }}">Mon planning personnel</a></li>
+            <li><a href="{{ path('mon_planning') }}">Prévenir d’une absence</a></li>
+        {% else %}
+            <h1>Bienvenue !</h1>
+        {% endif %}
         <li><a href="{{ path('supports') }}">Les supports disponibles</a></li>
         <li><a href="{{ path('planning_ecole') }}">Le planning de l’école</a></li>
-        <li><a href="{{ path('mon_planning') }}">Mon planning personnel</a></li>
-        <li><a href="{{ path('mon_planning') }}">Prévenir d’une absence</a></li>
     </ul>
 
 </div>

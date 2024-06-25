@@ -4,15 +4,17 @@ namespace App\Tests;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
-class HomeApplicationTest extends WebTestCase
+class HomeAnonymeTest extends WebTestCase
 {
+    use SymfoSailTestTrait;
+
     public function testHomeAfficheUnMessageDeBienvenue(): void
     {
         $client = static::createClient();
         $crawler = $client->request('GET', '/');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('h1', 'Bienvenue dans votre espace adhérent');
+        $this->assertSelectorTextContains('h1', 'Bienvenue');
     }
     public function testHomeComporteLienVersListeSupports(): void
     {
@@ -30,20 +32,13 @@ class HomeApplicationTest extends WebTestCase
         $this->assertResponseIsSuccessful();
         $this->assertAnySelectorTextContains('ul li a', 'Le planning de l’école');
     }
-    public function testHomeComporteLienVersMonPlanning(): void
+    public function testHomeComporteLienVersConnexion(): void
     {
         $client = static::createClient();
         $crawler = $client->request('GET', '/');
 
         $this->assertResponseIsSuccessful();
-        $this->assertAnySelectorTextContains('ul li a', 'Mon planning personnel');
+        $this->assertAnySelectorTextContains('a[href="/login"]', 'Connexion');
     }
-    public function testHomePermetPrevenirAbsence(): void
-    {
-        $client = static::createClient();
-        $crawler = $client->request('GET', '/');
 
-        $this->assertResponseIsSuccessful();
-        $this->assertAnySelectorTextContains('ul li a', 'Prévenir d’une absence');
-    }
 }

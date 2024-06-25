@@ -32,7 +32,7 @@ class SeanceController extends AbstractController
             'membresGroupe'=>$membresGroupe,
         ]);
     }
-    #[Route('/seance/{seance}/participation/confirmer/{adherent}', name: 'seance_confirmer_participation')]
+    #[Route('/symfosail/seance/{seance}/participation/confirmer/{adherent}', name: 'seance_confirmer_participation')]
     public function confirmer(Seance $seance,Adherent $adherent,ParticipationRepository $participationRepository,EntityManagerInterface $entityManager): Response
     {
         $this->addFlash("success","Participation confirmée !");
@@ -47,12 +47,15 @@ class SeanceController extends AbstractController
         $entityManager->persist($participation);
         $entityManager->flush();
 
+        if($this->isGranted("ROLE_ADHERENT")){
+            return $this->redirectToRoute("mon_planning");
+        }
         return $this->redirectToRoute("seance",["id"=>$seance->getId()]);
     }
-    #[Route('/seance/{seance}/participation/annuler/{adherent}', name: 'seance_infirmer_participation')]
+    #[Route('/symfosail/seance/{seance}/participation/annuler/{adherent}', name: 'seance_infirmer_participation')]
     public function infirmer(Seance $seance,Adherent $adherent,ParticipationRepository $participationRepository,EntityManagerInterface $entityManager): Response
     {
-        $this->addFlash("success","Ne viendra pas !");
+        $this->addFlash("success","Absence confirmée");
         $participation = $participationRepository->findOneBy(["seance"=>$seance,"adherent"=>$adherent]);
         if(!$participation)
         {
@@ -64,6 +67,9 @@ class SeanceController extends AbstractController
         $entityManager->persist($participation);
         $entityManager->flush();
 
+        if($this->isGranted("ROLE_ADHERENT")){
+            return $this->redirectToRoute("mon_planning");
+        }
         return $this->redirectToRoute("seance",["id"=>$seance->getId()]);
     }
 }

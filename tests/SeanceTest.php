@@ -11,7 +11,7 @@ class SeanceTest extends WebTestCase
 
     public function testMoniteurPeutConfirmerParticipation(): void
     {
-        $client = static::createClient();
+        $client = $this->creerClientEnTantQue(AppFixtures::MONITEUR_EMAIL);
 
         // On va chercher une séance à venir
         $prochaineSeance = $this->getProchaineSeance(AppFixtures::OPTIMIST_LOISIR);
@@ -32,7 +32,7 @@ class SeanceTest extends WebTestCase
     }
     public function testMoniteurPeutInfirmerParticipation(): void
     {
-        $client = static::createClient();
+        $client = $this->creerClientEnTantQue(AppFixtures::MONITEUR_EMAIL);
 
         // On va chercher une séance à venir
         $prochaineSeance = $this->getProchaineSeance(AppFixtures::OPTIMIST_LOISIR);
@@ -48,12 +48,26 @@ class SeanceTest extends WebTestCase
         $client->click($lienConfirmation);
         $this->assertResponseIsSuccessful();
         $this->assertRouteSame("seance");
-        $this->assertAnySelectorTextContains('.flash-success',"Ne viendra pas !");
+        $this->assertAnySelectorTextContains('.flash-success',"Absence confirmée");
 
     }
-    public function testStatutParticipationEstExpose(): void
+    public function testMembresMasquesSiNonConnecte(): void
     {
-        $client = static::createClient();
+        $client = $this->createClient();
+
+        // On va chercher une séance à venir
+        $prochaineSeance = $this->getProchaineSeance(AppFixtures::OPTIMIST_LOISIR);
+
+        // on visite la page de cette séance
+        $crawler = $client->request('GET', '/seance/'.$prochaineSeance->getId());
+
+        $this->assertResponseIsSuccessful();
+        $this->assertSelectorNotExists('ul li.adherent');
+
+    }
+    public function testStatutParticipationMembresEstExposeSiConnecte(): void
+    {
+        $client = $this->creerClientEnTantQue(AppFixtures::ADHERENT_OPTI_EMAIL);
 
         // On va chercher une séance à venir
         $prochaineSeance = $this->getProchaineSeance(AppFixtures::OPTIMIST_LOISIR);

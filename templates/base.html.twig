@@ -13,12 +13,17 @@
         {% endblock %}
     </head>
     <body class="mx-auto container">
-    <header><p class="text-xl font-bold my-4"><a href="{{ path('home') }}">Ecole de voile SymfoSail</a></p>
+    <header class="flex justify-between items-center"><p class="text-xl font-bold my-4"><a href="{{ path('home') }}" class=" no-underline">⛵️ Ecole de voile SymfoSail</a></p>
         <nav class="mb-4">
-            <ul class="flex gap-4">
+            <ul class="flex gap-8">
                 <li><a href="{{ path('home') }}">Accueil</a></li>
                 <li><a href="{{ path('supports') }}">Supports</a></li>
                 <li><a href="{{ path('planning_ecole') }}">Planning</a></li>
+                {% if app.user %}
+                    <li><a href="{{ path('app_logout') }}">🔓 Déconnexion</a></li>
+                {% else %}
+                    <li><a href="{{ path('app_login') }}">🔒 Connexion</a></li>
+                {% endif %}
             </ul>
         </nav>
     </header>

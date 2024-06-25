@@ -33,6 +33,9 @@ class Adherent
     #[ORM\OneToMany(targetEntity: Participation::class, mappedBy: 'adherent', orphanRemoval: true)]
     private Collection $participations;
 
+    #[ORM\OneToOne(mappedBy: 'adherent', cascade: ['persist', 'remove'])]
+    private ?User $user = null;
+
     public function __construct()
     {
         $this->participations = new ArrayCollection();
@@ -117,6 +120,28 @@ class Adherent
                 $participation->setAdherent(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): static
+    {
+        // unset the owning side of the relation if necessary
+        if ($user === null && $this->user !== null) {
+            $this->user->setAdherent(null);
+        }
+
+        // set the owning side of the relation if necessary
+        if ($user !== null && $user->getAdherent() !== $this) {
+            $user->setAdherent($this);
+        }
+
+        $this->user = $user;
 
         return $this;
     }

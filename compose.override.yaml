@@ -1,9 +1,15 @@
 # Development environment override
 services:
+  mail:
+    image: axllent/mailpit
+    container_name: sf-mailpit
+    ports:
+      - ${WEBMAIL_PORT:-8025}:8025
   php:
     build:
       context: .
       target: frankenphp_dev
+    container_name: sf-php
     volumes:
       - ./:/app
       - ./frankenphp/Caddyfile:/etc/caddy/Caddyfile:ro
@@ -25,6 +31,7 @@ services:
 
 ###> doctrine/doctrine-bundle ###
   database:
+    container_name: sf-database
     ports:
       - "3306"
     volumes:

@@ -6,9 +6,12 @@
 
     <div>
         <h1>Découvrez nos supports</h1>
-        <ul class="supports">
+        <ul class="supports grid grid-cols-2 gap-12">
             {% for support in supports %}
-                <li><a href="{{ path('support_detail',{slug:support.slug}) }}">{{ support.nom }}</a></li>
+                <li><a href="{{ path('support_detail',{slug:support.slug}) }}">
+                        <div class="h-72"><img src="{{ support.photo }}" alt="{{ support.nom }}" class="object-scale-down h-72"/></div>
+                        <div class="font-bold text-2xl">{{ support.nom }}</div>
+                    </a></li>
             {% endfor %}
         </ul>
     </div>

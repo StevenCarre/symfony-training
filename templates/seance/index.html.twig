@@ -3,8 +3,10 @@
 {% block title %}Séance{% endblock %}
 
 {% block body %}
-    <h1 class="text-3xl font-bold">Séance "{{ seance.groupe.nom }}" du {{ seance.debut|format_datetime(pattern="cccc d LLLL 'à' H'h'mm") }}</h1>
+    <h1 class="text-3xl font-bold">Séance "{{ seance.groupe.nom }}"
+        du {{ seance.debut|format_datetime(pattern="cccc d LLLL 'à' H'h'mm") }}</h1>
     <section>
+        {% if app.user %}
         <h2 class="">Membres du groupe</h2>
         <ul>
             {% for membre in membresGroupe %}
@@ -13,17 +15,21 @@
                     {% if membre.participation %}
                         {% if membre.participation.statut == constant('App\\Domain\\StatutParticipation::present') %}
                             <span class="statut">✅ présence confirmée</span>
-                            <span class="actions">
-                                <a href="{{ path('seance_infirmer_participation',{seance:seance.id,adherent:membre.adherent.id}) }}">ne viendra pas</a>
-                            </span>
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <span class="actions">
+                                    <a href="{{ path('seance_infirmer_participation',{seance:seance.id,adherent:membre.adherent.id}) }}">ne viendra pas</a>
+                                </span>
+                            {% endif %}
 
                         {% else %}
                             <span class="statut">❌ ne viendra pas</span>
-                            <span class="actions">
-                                <a href="{{ path('seance_confirmer_participation',{seance:seance.id,adherent:membre.adherent.id}) }}">finalement viendra</a>
-                            </span>
+                            {% if is_granted('ROLE_ADMIN') %}
+                                <span class="actions">
+                                    <a href="{{ path('seance_confirmer_participation',{seance:seance.id,adherent:membre.adherent.id}) }}">finalement viendra</a>
+                                </span>
+                            {% endif %}
                         {% endif %}
-                    {% else %}
+                    {% elseif is_granted('ROLE_ADMIN') %}
                         <span class="actions">
                             <a href="{{ path('seance_confirmer_participation',{seance:seance.id,adherent:membre.adherent.id}) }}">confirmer la présence</a>
                             <a href="{{ path('seance_infirmer_participation',{seance:seance.id,adherent:membre.adherent.id}) }}">ne viendra pas</a>
@@ -32,5 +38,8 @@
                 </li>
             {% endfor %}
         </ul>
+        {% else %}
+            Vous devez vous connecter pour voir les adhérents qui participent à cette séance
+        {% endif %}
     </section>
 {% endblock %}

@@ -5,4 +5,30 @@
 {% block body %}
     <h1 class="text-3xl font-bold mb-4">Vos prochaines séances</h1>
 
+    {% for seance in seances %}
+        <div class="mb-4">
+            <div><strong>{{ seance.groupe.nom }}</strong>, séance
+                du <strong>{{ seance.debut|format_datetime(pattern="cccc d LLLL 'à' H'h'mm") }}</strong></div>
+            <div>{% if participations[seance.id] %}
+                    {% if(participations[seance.id].statut == constant('App\\Domain\\StatutParticipation::present')) %}
+                        ✅ j'y vais
+                        <a href="{{ path('seance_infirmer_participation',{seance:seance.id,adherent:app.user.adherent.id}) }}" class="text-gray-400">finalement
+                            je ne peux pas venir</a>
+                    {% endif %}
+                    {% if(participations[seance.id].statut == constant('App\\Domain\\StatutParticipation::absent')) %}
+                        ❌ je n'y vais pas
+                        <a href="{{ path('seance_confirmer_participation',{seance:seance.id,adherent:app.user.adherent.id}) }}" class="text-gray-400">finalement
+                            je peux venir</a>
+                    {% endif %}
+                {% else %}
+                    <div class="mb-2">❓ en attente de décision</div>
+                    <div>
+                        <a href="{{ path('seance_infirmer_participation',{seance:seance.id,adherent:app.user.adherent.id}) }}"
+                           class="border border-black p-2">je ne viendrai pas</a>
+                        <a href="{{ path('seance_confirmer_participation',{seance:seance.id,adherent:app.user.adherent.id}) }}"
+                           class="border border-black p-2">je viendrai</a></div>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
 {% endblock %}

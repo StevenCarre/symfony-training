@@ -19,22 +19,22 @@ class PlanningTest extends WebTestCase
     public function testPlanningEstDisponible(): void
     {
         $client = static::createClient();
-        $crawler = $client->request('GET', '/symfosail/planning');
+        $crawler = $client->request('GET', '/planning');
         $seance = $this->getProchaineSeance(AppFixtures::OPTIMIST_LOISIR);
 
         $this->assertResponseIsSuccessful();
         $this->assertSelectorTextContains('h1', "Le planning de l’école");
         $this->assertAnySelectorTextContains('h2', 'Optimist loisir');
         $this->assertAnySelectorTextContains('li', $this->formatter->format($seance->getDebut()));
-        $this->assertAnySelectorTextContains('li a', 'voir les participants');
+        $this->assertAnySelectorTextContains('li a', 'détail de la séance');
     }
     public function testplanningExposeLiensVersSeances(): void
     {
         $client = static::createClient();
-        $crawler = $client->request('GET', '/symfosail/planning');
+        $crawler = $client->request('GET', '/planning');
 
         $this->assertResponseIsSuccessful();
-        $lienSeance=$crawler->selectLink('voir les participants')->link();
+        $lienSeance=$crawler->selectLink('détail de la séance')->link();
 
         $client->click($lienSeance);
 
@@ -43,22 +43,22 @@ class PlanningTest extends WebTestCase
         $this->assertAnySelectorTextContains('h1', 'Séance "'.AppFixtures::OPTIMIST_LOISIR.'" du');
 
     }
-    public function testLienAjoutDeSeanceEstDisponible()
+    public function testSiAdminLienAjoutDeSeanceEstDisponible()
     {
-        $client = static::createClient();
-        $crawler = $client->request('GET', '/symfosail/planning');
+        $client = $this->creerClientEnTantQue(AppFixtures::MONITEUR_EMAIL);
+        $crawler = $client->request('GET', '/planning');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorExists('a[href="/symfosail/planning/ajouter-seance"]');
+        $this->assertSelectorExists('a[href="/admin/planning/ajouter-seance"]');
 
     }
     public function testAdministrateurPeutAjouterUneSeance()
     {
-        $client = static::createClient();
+        $client = $this->creerClientEnTantQue(AppFixtures::MONITEUR_EMAIL);
 
         $groupeOptis=$this->getGroupe(AppFixtures::OPTIMIST_LOISIR);
 
-        $crawler = $client->request('GET', '/symfosail/planning/ajouter-seance');
+        $crawler = $client->request('GET', '/admin/planning/ajouter-seance');
         $this->assertResponseIsSuccessful();
 
         // On forge la date de la séance à ajouter : dans une semaine
