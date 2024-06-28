@@ -2,11 +2,47 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Post;
+use App\Api\DTO\ImportRequestDTO;
+use App\Controller\AdherentsImportController;
+use App\Controller\UploadController;
 use App\Repository\AdherentRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use ApiPlatform\OpenApi\Model;
 
+#[ApiResource(
+    operations: [
+        new Post(
+            inputFormats: [
+                'multipart' => [ 'multipart/form-data']
+            ],
+            outputFormats: ['jsonld' => ['application/ld+json']],
+            controller: AdherentsImportController::class,
+            openapi: new Model\Operation(
+                requestBody: new Model\RequestBody(
+                    content: new \ArrayObject([
+                        'multipart/form-data' => [
+                            'schema' => [
+                                'type' => 'object',
+                                'properties' => [
+                                    'file' => [
+                                        'type' => 'string',
+                                        'format' => 'binary'
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ])
+                )
+            ),
+            output: ImportRequestDTO::class,
+            deserialize: false,
+        )
+    ],
+)]
 #[ORM\Entity(repositoryClass: AdherentRepository::class)]
 class Adherent
 {

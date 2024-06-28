@@ -11,6 +11,7 @@ use App\Entity\Support;
 use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Meilisearch\Client;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 
 class AppFixtures extends Fixture
@@ -22,10 +23,13 @@ class AppFixtures extends Fixture
 
     public function __construct(private UserPasswordHasherInterface $passwordHasher)
     {
+        $this->client = new Client('http://search:7700');
     }
 
     public function load(ObjectManager $manager): void
     {
+        $this->client->index("supports")->deleteAllDocuments();
+
         $optimist = new Support();
         $optimist->setNom("Optimist");
         $optimist->setDescription("Dériveur adapté aux enfants de 6 à 12 ans, l'Optimist est le support idéal pour débuter la voile.");

@@ -14,14 +14,14 @@ class SupportsController extends AbstractController
 {
     #[Route('/supports', name: 'supports',methods: ["GET"])]
     public function index(
-        SupportRepository $supportRepository,
+        SupportRepository    $supportRepository,
         #[MapQueryParameter] ?string $q,
     ): Response
     {
         if($q){
             $supports = $supportRepository->rechercherParTerme($q);
         }else{
-            $supports = $supportRepository->findAll();
+            $supports = $supportRepository->tousLesSupports();
         }
 
         return $this->render('supports/index.html.twig', [

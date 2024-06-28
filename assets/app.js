@@ -7,3 +7,9 @@
 
 // any CSS you import will output into a single css file (app.css in this case)
 import './styles/app.css';
+import confettis from "canvas-confetti";
+
+const flashMessage = document.querySelector('.flash-success');
+if (flashMessage && flashMessage.innerHTML.includes('Participation confirmée !')) {
+  confettis();
+}

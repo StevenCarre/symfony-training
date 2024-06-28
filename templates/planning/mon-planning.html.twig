@@ -17,7 +17,7 @@
                     {% endif %}
                     {% if(participations[seance.id].statut == constant('App\\Domain\\StatutParticipation::absent')) %}
                         ❌ je n'y vais pas
-                        <a href="{{ path('seance_confirmer_participation',{seance:seance.id,adherent:app.user.adherent.id}) }}" class="text-gray-400">finalement
+                        <a href="{{ path('seance_confirmer_participation',{seance:seance.id,adherent:app.user.adherent.id}) }}" class="text-gray-400 confetti">finalement
                             je peux venir</a>
                     {% endif %}
                 {% else %}
@@ -26,7 +26,7 @@
                         <a href="{{ path('seance_infirmer_participation',{seance:seance.id,adherent:app.user.adherent.id}) }}"
                            class="border border-black p-2">je ne viendrai pas</a>
                         <a href="{{ path('seance_confirmer_participation',{seance:seance.id,adherent:app.user.adherent.id}) }}"
-                           class="border border-black p-2">je viendrai</a></div>
+                           class="border border-black p-2 confetti">je viendrai</a></div>
                 {% endif %}
             </div>
         </div>
